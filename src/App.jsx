@@ -1,4 +1,6 @@
-import { useState, lazy, Suspense } from 'react';
+import { useEffect, useState, lazy, Suspense } from 'react';
+import { MotionConfig } from 'framer-motion';
+import Lenis from 'lenis';
 import './App.css';
 import CosmicApp from './CosmicApp';
 import './pandora/pandora-theme.css';
@@ -93,8 +95,32 @@ function App() {
   // Default to the original cosmic portfolio
   const [currentWorld, setCurrentWorld] = useState('cosmic');
 
+  useEffect(() => {
+    if (typeof window === 'undefined') return undefined;
+    const reduced = window.matchMedia?.('(prefers-reduced-motion: reduce)').matches;
+    if (reduced) return undefined;
+
+    const lenis = new Lenis({
+      lerp: 0.13,
+      smoothWheel: true,
+    });
+
+    let rafId = 0;
+    const raf = (time) => {
+      lenis.raf(time);
+      rafId = requestAnimationFrame(raf);
+    };
+    rafId = requestAnimationFrame(raf);
+
+    return () => {
+      cancelAnimationFrame(rafId);
+      lenis.destroy();
+    };
+  }, []);
+
   return (
-    <>
+    <MotionConfig reducedMotion="user">
+      <>
       <WorldSwitcher currentWorld={currentWorld} setWorld={setCurrentWorld} />
       
       {currentWorld === 'cosmic' ? (
@@ -128,7 +154,8 @@ function App() {
           <PandoraScene />
         </Suspense>
       )}
-    </>
+      </>
+    </MotionConfig>
   );
 }
 

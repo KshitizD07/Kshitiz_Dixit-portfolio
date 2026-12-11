@@ -1,5 +1,6 @@
 import { memo, useState } from 'react';
 import { PROJECTS } from '../../data/projects';
+import { MaskedLineReveal, ScrubReveal } from '../../components/MotionPrimitives';
 
 interface SectionProps {
   isActive: boolean;
@@ -18,15 +19,18 @@ function ProjectsBase({ isActive, onProjectHover }: SectionProps) {
 
   return (
     <section className={`section ${isActive ? 'section-active' : ''}`}>
-      <h2>Projects</h2>
+      <MaskedLineReveal mode="scroll">
+        <h2>Projects</h2>
+      </MaskedLineReveal>
       <div className="content-card">
         <div className="projects-container">
-          {PROJECTS.map((project) => {
+          {PROJECTS.map((project, idx) => {
             const isExpanded = expandedProjects[project.id] || false;
 
             return (
-              <div
+              <ScrubReveal
                 key={project.id}
+                index={idx}
                 className="project-item"
                 onMouseEnter={() => onProjectHover(true)}
                 onMouseLeave={() => onProjectHover(false)}
@@ -184,7 +188,7 @@ function ProjectsBase({ isActive, onProjectHover }: SectionProps) {
                     </div>
                   </div>
                 )}
-              </div>
+              </ScrubReveal>
             );
           })}
         </div>

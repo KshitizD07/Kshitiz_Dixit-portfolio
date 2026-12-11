@@ -1,5 +1,6 @@
 import { useState } from 'react';
 import { PROJECTS } from '../data/projects';
+import { MaskedLineReveal, ScrubReveal } from './MotionPrimitives';
 import './Projects.css';
 
 function Projects() {
@@ -16,19 +17,23 @@ function Projects() {
     <section className="projects section" id="projects">
       <div className="container">
         <div className="projects-header">
-          <h2 className="section-title">Projects</h2>
+          <MaskedLineReveal mode="scroll">
+            <h2 className="section-title">Projects</h2>
+          </MaskedLineReveal>
           <div className="section-divider"></div>
-          <p className="section-subtitle">
-            Systems, tools, and full-stack builds
-          </p>
+          <MaskedLineReveal mode="scroll" delay={0.08}>
+            <p className="section-subtitle">
+              Systems, tools, and full-stack builds
+            </p>
+          </MaskedLineReveal>
         </div>
 
         <div className="projects-grid">
-          {PROJECTS.map((project) => {
+          {PROJECTS.map((project, idx) => {
             const isExpanded = expandedProjects[project.id] || false;
 
             return (
-              <div key={project.id} className="project-card">
+              <ScrubReveal key={project.id} index={idx} className="project-card">
                 <div className="project-status">
                   <span
                     className={`status-badge status-${project.status
@@ -158,7 +163,7 @@ function Projects() {
                     </div>
                   </div>
                 )}
-              </div>
+              </ScrubReveal>
             );
           })}
         </div>

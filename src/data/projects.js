@@ -38,6 +38,7 @@ export const PROJECTS = [
     status: 'Live v1.1.0',
     link: 'https://github.com/KshitizD07/Skill-Sphere',
     liveUrl: 'https://skill-sphere-v1.vercel.app/',
+    screenshot: '/screenshots/skillsphere.png',
   },
   {
     id: 'intellilight',
