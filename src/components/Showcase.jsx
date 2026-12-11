@@ -1,5 +1,6 @@
 import { useState } from 'react';
 import './Showcase.css';
+import { MaskedLineReveal, ScrubReveal } from './MotionPrimitives';
 
 const feedbackItems = [
   {
@@ -109,12 +110,66 @@ const SHOWCASE_SLIDES = [
   },
 ];
 
+const PLATFORM_DETAILS = {
+  SkillSphere: {
+    title: 'SkillSphere',
+    tagline:
+      'Build your verified skill profile. Prove what you know, identify your skill gaps, and form hackathon squads, backed by real GitHub telemetry.',
+    pills: [
+      'AWS EC2 (Ubuntu)',
+      'Docker Compose',
+      'Nginx Reverse Proxy',
+      'GitHub Actions CI/CD',
+      'PostgreSQL 16 & Redis 7',
+      'Multi-Stage Alpine Builds',
+    ],
+    liveUrl: 'https://skill-sphere-v1.vercel.app/',
+    liveLabel: 'Launch SkillSphere ↗',
+    githubUrl: 'https://github.com/KshitizD07/Skill-Sphere',
+    showReviews: true,
+  },
+  Opendoor: {
+    title: 'Opendoor',
+    tagline:
+      'Campus housing and GatePass platform with concurrency-safe 10-minute bed soft locks, warden verification, and offline-ready QR gate passes.',
+    pills: [
+      'React + Vite',
+      'Node.js + Express',
+      'PostgreSQL',
+      'Redis Soft Locks',
+      'Framer Motion',
+      'Three.js',
+    ],
+    liveUrl: null,
+    liveLabel: 'In Development',
+    githubUrl: 'https://github.com/KshitizD07/opendoor',
+    showReviews: false,
+  },
+  Pinaka: {
+    title: 'Pinaka',
+    tagline:
+      'Editorial project studio and engineering ledger with cryptographic session auth, structured build logs, and squad integration.',
+    pills: [
+      'React + TypeScript',
+      'Node.js',
+      'PostgreSQL',
+      'Cryptographic Auth',
+      'REST API',
+    ],
+    liveUrl: 'https://pinaka-v1.vercel.app',
+    liveLabel: 'Open Pinaka ↗',
+    githubUrl: 'https://github.com/KshitizD07/pinaka',
+    showReviews: false,
+  },
+};
+
 function Showcase() {
   const [activeTab, setActiveTab] = useState('platform'); // 'platform' | 'feedback'
   const [slideIndex, setSlideIndex] = useState(0);
   const [isModalOpen, setIsModalOpen] = useState(false);
 
   const currentSlide = SHOWCASE_SLIDES[slideIndex] ?? SHOWCASE_SLIDES[0];
+  const currentDetails = PLATFORM_DETAILS[currentSlide.platform] || PLATFORM_DETAILS.SkillSphere;
   const prevSlide = () => setSlideIndex((i) => (i - 1 + SHOWCASE_SLIDES.length) % SHOWCASE_SLIDES.length);
   const nextSlide = () => setSlideIndex((i) => (i + 1) % SHOWCASE_SLIDES.length);
 
@@ -125,10 +180,12 @@ function Showcase() {
         {/* Section Header */}
         <div className="showcase-header">
           <div className="showcase-badge">Live Platform & Impact</div>
-          <h2 className="section-title">Product Spotlight</h2>
+          <MaskedLineReveal>
+            <h2 className="section-title">Product Spotlight</h2>
+          </MaskedLineReveal>
           <div className="section-divider"></div>
           <p className="section-subtitle">
-            SkillSphere — Verified Skill Intelligence, Automated Cloud Deployments & Real User Traction
+            SkillSphere: Verified Skill Intelligence, Automated Cloud Deployments & Real User Traction
           </p>
         </div>
 
@@ -150,7 +207,8 @@ function Showcase() {
 
         {/* TAB 1: Platform Overview */}
         {activeTab === 'platform' && (
-          <div className="showcase-platform-view">
+          <ScrubReveal index={0}>
+            <div className="showcase-platform-view">
             <div className="platform-mockup-card">
               {/* Window Chrome Header */}
               <div className="mockup-header">
@@ -257,49 +315,55 @@ function Showcase() {
               {/* Details & Architecture Specs */}
               <div className="mockup-footer-details">
                 <div className="details-col main-info">
-                  <h3 className="platform-title">SkillSphere</h3>
+                  <h3 className="platform-title">{currentDetails.title}</h3>
                   <p className="platform-tagline">
-                    Build your verified skill profile. Prove what you know, identify your skill gaps, and form hackathon squads—backed by real GitHub telemetry.
+                    {currentDetails.tagline}
                   </p>
                   
                   {/* Architecture & Infrastructure Pills */}
                   <div className="infra-pills">
-                    <span className="infra-pill">AWS EC2 (Ubuntu)</span>
-                    <span className="infra-pill">Docker Compose</span>
-                    <span className="infra-pill">Nginx Reverse Proxy</span>
-                    <span className="infra-pill">GitHub Actions CI/CD</span>
-                    <span className="infra-pill">PostgreSQL 16 & Redis 7</span>
-                    <span className="infra-pill">Multi-Stage Alpine Builds</span>
+                    {currentDetails.pills.map((pill) => (
+                      <span key={pill} className="infra-pill">{pill}</span>
+                    ))}
                   </div>
                 </div>
 
                 <div className="details-col actions">
+                  {currentDetails.liveUrl ? (
+                    <a
+                      href={currentDetails.liveUrl}
+                      target="_blank"
+                      rel="noopener noreferrer"
+                      className="btn btn-primary showcase-action-btn"
+                    >
+                      {currentDetails.liveLabel}
+                    </a>
+                  ) : (
+                    <span className="btn btn-secondary showcase-action-btn" style={{ opacity: 0.75, cursor: 'default' }}>
+                      {currentDetails.liveLabel}
+                    </span>
+                  )}
                   <a
-                    href="https://skill-sphere-v1.vercel.app/"
-                    target="_blank"
-                    rel="noopener noreferrer"
-                    className="btn btn-primary showcase-action-btn"
-                  >
-                    Launch SkillSphere ↗
-                  </a>
-                  <a
-                    href="https://github.com/KshitizD07/Skill-Sphere"
+                    href={currentDetails.githubUrl}
                     target="_blank"
                     rel="noopener noreferrer"
                     className="btn btn-secondary showcase-action-btn"
                   >
                     View on GitHub ↗
                   </a>
-                  <button
-                    className="btn btn-secondary showcase-action-btn"
-                    onClick={() => setActiveTab('feedback')}
-                  >
-                    Read User Reviews ({feedbackItems.length}) →
-                  </button>
+                  {currentDetails.showReviews && (
+                    <button
+                      className="btn btn-secondary showcase-action-btn"
+                      onClick={() => setActiveTab('feedback')}
+                    >
+                      Read User Reviews ({feedbackItems.length}) →
+                    </button>
+                  )}
                 </div>
               </div>
             </div>
-          </div>
+            </div>
+          </ScrubReveal>
         )}
 
         {/* TAB 2: User Feedback & Iterations */}
@@ -391,7 +455,7 @@ function Showcase() {
               ✕ Close
             </button>
             <div className="modal-header">
-              <h3>SkillSphere — Verified Feedback & Response Board</h3>
+              <h3>SkillSphere: Verified Feedback & Response Board</h3>
               <p>Collage of real user interactions, suggestions, and resolved platform updates.</p>
             </div>
             <div className="modal-img-wrapper">

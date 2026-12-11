@@ -61,14 +61,14 @@ export function ScrubReveal({
     offset: ['start end', 'end start'],
   });
 
-  const start = Math.min(0.2, 0.04 + index * 0.03);
-  const settled = Math.min(0.46, 0.26 + index * 0.035);
-  const xOffset = direction === 'left' ? -28 : direction === 'right' ? 28 : 0;
+  const start = Math.min(0.24, 0.06 + index * 0.03);
+  const settled = Math.min(0.52, 0.32 + index * 0.035);
+  const xOffset = direction === 'left' ? -44 : direction === 'right' ? 44 : 0;
 
-  const x = useTransform(scrollYProgress, [start, settled, 0.82, 0.98], [xOffset, 0, 0, -xOffset * 0.3]);
-  const y = useTransform(scrollYProgress, [start, settled, 0.82, 0.98], [40, 0, -8, -28]);
-  const scale = useTransform(scrollYProgress, [start, settled, 0.82, 0.98], [0.97, 1, 1, 0.985]);
-  const opacity = useTransform(scrollYProgress, [start, settled, 0.82, 0.98], [0, 1, 1, 0.2]);
+  const x = useTransform(scrollYProgress, [start, settled, 0.78, 0.98], [xOffset, 0, 0, -xOffset * 0.45]);
+  const y = useTransform(scrollYProgress, [start, settled, 0.78, 0.98], [72, 0, 0, -56]);
+  const scale = useTransform(scrollYProgress, [start, settled, 0.78, 0.98], [0.94, 1, 1, 0.96]);
+  const opacity = useTransform(scrollYProgress, [start, settled, 0.78, 0.98], [0, 1, 1, 0.12]);
 
   if (prefersReduced) {
     return (
