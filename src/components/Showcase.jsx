@@ -97,7 +97,7 @@ const SHOWCASE_SLIDES = [
     url: 'https://pinaka-v1.vercel.app',
     status: 'In Development',
     image: '/screenshots/pinaka1.png',
-    caption: 'Editorial project registry with cryptographic session auth.',
+    caption: 'Curated builder ecosystem and discovery ledger across Featured, Ongoing, Breakthrough, and Proposal tracks.',
   },
   {
     id: 'pinaka-2',
@@ -106,7 +106,7 @@ const SHOWCASE_SLIDES = [
     url: 'https://pinaka-v1.vercel.app',
     status: 'In Development',
     image: '/screenshots/pinaka2.png',
-    caption: 'Structured project documentation and squad integration.',
+    caption: 'Project detail view with SkillSphere squad collaboration links and engineering standards.',
   },
 ];
 
@@ -148,13 +148,14 @@ const PLATFORM_DETAILS = {
   Pinaka: {
     title: 'Pinaka',
     tagline:
-      'Editorial project studio and engineering ledger with cryptographic session auth, structured build logs, and squad integration.',
+      'An independent project studio and curated builder ecosystem. Organizes deployed systems, active prototypes, breakthroughs, and proposals in an editorial ledger wired directly to SkillSphere squads.',
     pills: [
-      'React + TypeScript',
-      'Node.js',
-      'PostgreSQL',
-      'Cryptographic Auth',
-      'REST API',
+      'Next.js 14',
+      'React 18',
+      'Tailwind CSS',
+      'Discovery Ledger',
+      'SkillSphere Squads',
+      'Lifecycle Gates',
     ],
     liveUrl: 'https://pinaka-v1.vercel.app',
     liveLabel: 'Open Pinaka ↗',
