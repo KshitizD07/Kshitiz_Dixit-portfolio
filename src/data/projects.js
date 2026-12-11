@@ -24,6 +24,7 @@ export const PROJECTS = [
     technologies: ['React', 'Three.js', 'Node.js', 'Express', 'PostgreSQL', 'Socket.io'],
     status: 'In Development',
     link: 'https://github.com/KshitizD07/opendoor',
+    screenshots: ['/screenshots/opendoor1.png', '/screenshots/opendoor2.png'],
   },
   {
     id: 'skillsphere',
@@ -38,7 +39,7 @@ export const PROJECTS = [
     status: 'Live v1.1.0',
     link: 'https://github.com/KshitizD07/Skill-Sphere',
     liveUrl: 'https://skill-sphere-v1.vercel.app/',
-    screenshot: '/screenshots/skillsphere.png',
+    screenshots: ['/screenshots/skillsphere.png'],
   },
   {
     id: 'intellilight',
@@ -66,5 +67,6 @@ export const PROJECTS = [
     status: 'In Development',
     link: 'https://github.com/KshitizD07/pinaka',
     liveUrl: 'https://pinaka-v1.vercel.app/',
+    screenshots: ['/screenshots/pinaka1.png', '/screenshots/pinaka2.png'],
   },
 ];
