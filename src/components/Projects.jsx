@@ -82,32 +82,6 @@ function Projects() {
                       paddingTop: '1rem',
                     }}
                   >
-                    {project.screenshots?.length > 0 && (
-                      <div
-                        style={{
-                          marginBottom: '1rem',
-                          display: 'grid',
-                          gridTemplateColumns: project.screenshots.length > 1 ? 'repeat(auto-fit, minmax(220px, 1fr))' : '1fr',
-                          gap: '0.75rem',
-                        }}
-                      >
-                        {project.screenshots.map((src, i) => (
-                          <img
-                            key={src}
-                            src={src}
-                            alt={`${project.title} preview ${i + 1}`}
-                            loading="lazy"
-                            style={{
-                              width: '100%',
-                              borderRadius: '6px',
-                              border: '1px solid var(--border-color)',
-                              display: 'block',
-                            }}
-                          />
-                        ))}
-                      </div>
-                    )}
-
                     <ul
                       className="project-text"
                       style={{

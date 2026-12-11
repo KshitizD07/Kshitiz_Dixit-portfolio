@@ -61,9 +61,62 @@ const feedbackItems = [
   }
 ];
 
+const SHOWCASE_SLIDES = [
+  {
+    id: 'skillsphere-1',
+    platform: 'SkillSphere',
+    title: 'SkillSphere: Skill Verification & Squad Platform',
+    url: 'https://skill-sphere-v1.vercel.app',
+    status: 'Live',
+    image: '/screenshots/skillsphere.png',
+    caption: 'GitHub-backed skill verification, roadmaps, and squad discovery.',
+  },
+  {
+    id: 'opendoor-1',
+    platform: 'Opendoor',
+    title: 'Opendoor: Campus Housing & GatePass (Hero)',
+    url: 'opendoor (In Development)',
+    status: 'In Development',
+    image: '/screenshots/opendoor1.png',
+    caption: 'Floating 3D hostel wing showcase and unified topbar navigation.',
+  },
+  {
+    id: 'opendoor-2',
+    platform: 'Opendoor',
+    title: 'Opendoor: Bed & Room Grid',
+    url: 'opendoor/student/beds (In Development)',
+    status: 'In Development',
+    image: '/screenshots/opendoor2.png',
+    caption: 'Concurrency-safe 10-minute bed soft locks with live floor filtering.',
+  },
+  {
+    id: 'pinaka-1',
+    platform: 'Pinaka',
+    title: 'Pinaka: Project Studio & Ledger',
+    url: 'https://pinaka-v1.vercel.app',
+    status: 'In Development',
+    image: '/screenshots/pinaka1.png',
+    caption: 'Editorial project registry with cryptographic session auth.',
+  },
+  {
+    id: 'pinaka-2',
+    platform: 'Pinaka',
+    title: 'Pinaka: Project Detail & Build Logs',
+    url: 'https://pinaka-v1.vercel.app',
+    status: 'In Development',
+    image: '/screenshots/pinaka2.png',
+    caption: 'Structured project documentation and squad integration.',
+  },
+];
+
 function Showcase() {
   const [activeTab, setActiveTab] = useState('platform'); // 'platform' | 'feedback'
+  const [slideIndex, setSlideIndex] = useState(0);
   const [isModalOpen, setIsModalOpen] = useState(false);
+
+  const currentSlide = SHOWCASE_SLIDES[slideIndex] ?? SHOWCASE_SLIDES[0];
+  const prevSlide = () => setSlideIndex((i) => (i - 1 + SHOWCASE_SLIDES.length) % SHOWCASE_SLIDES.length);
+  const nextSlide = () => setSlideIndex((i) => (i + 1) % SHOWCASE_SLIDES.length);
 
   return (
     <section className="showcase section" id="showcase">
@@ -108,18 +161,93 @@ function Showcase() {
                 </div>
                 <div className="mockup-url-bar">
                   <span className="url-lock">🔒</span>
-                  <span className="url-text">https://skillsphere.app — Cloud Deployed</span>
+                  <span className="url-text">{currentSlide.url}</span>
                 </div>
                 <div className="status-pill online">
-                  <span className="pulse-dot"></span> Platform Online
+                  <span className="pulse-dot"></span> {currentSlide.status}
                 </div>
               </div>
 
-              {/* Landing Page Image Preview */}
+              {/* Platform Slide Controls */}
+              <div
+                style={{
+                  display: 'flex',
+                  flexWrap: 'wrap',
+                  alignItems: 'center',
+                  justifyContent: 'space-between',
+                  gap: '0.75rem',
+                  padding: '0.75rem 1rem',
+                  borderBottom: '1px solid rgba(255, 255, 255, 0.08)',
+                }}
+              >
+                <div style={{ display: 'flex', gap: '0.5rem', flexWrap: 'wrap' }}>
+                  {['SkillSphere', 'Opendoor', 'Pinaka'].map((plat) => {
+                    const firstIdx = SHOWCASE_SLIDES.findIndex((s) => s.platform === plat);
+                    const isActive = currentSlide.platform === plat;
+                    return (
+                      <button
+                        key={plat}
+                        type="button"
+                        onClick={() => setSlideIndex(firstIdx)}
+                        style={{
+                          padding: '4px 12px',
+                          borderRadius: '999px',
+                          fontSize: '0.8rem',
+                          cursor: 'pointer',
+                          border: `1px solid ${isActive ? 'rgba(0, 240, 255, 0.5)' : 'rgba(255, 255, 255, 0.15)'}`,
+                          background: isActive ? 'rgba(0, 240, 255, 0.14)' : 'transparent',
+                          color: isActive ? '#fff' : 'var(--text-secondary)',
+                        }}
+                      >
+                        {plat}
+                      </button>
+                    );
+                  })}
+                </div>
+
+                <div style={{ display: 'flex', alignItems: 'center', gap: '0.5rem' }}>
+                  <button
+                    type="button"
+                    onClick={prevSlide}
+                    aria-label="Previous slide"
+                    style={{
+                      padding: '4px 10px',
+                      borderRadius: '4px',
+                      border: '1px solid rgba(255, 255, 255, 0.18)',
+                      background: 'transparent',
+                      color: '#fff',
+                      cursor: 'pointer',
+                    }}
+                  >
+                    ←
+                  </button>
+                  <span style={{ fontSize: '0.8rem', fontFamily: 'var(--font-mono)', color: 'var(--text-secondary)' }}>
+                    {slideIndex + 1} / {SHOWCASE_SLIDES.length}
+                  </span>
+                  <button
+                    type="button"
+                    onClick={nextSlide}
+                    aria-label="Next slide"
+                    style={{
+                      padding: '4px 10px',
+                      borderRadius: '4px',
+                      border: '1px solid rgba(255, 255, 255, 0.18)',
+                      background: 'transparent',
+                      color: '#fff',
+                      cursor: 'pointer',
+                    }}
+                  >
+                    →
+                  </button>
+                </div>
+              </div>
+
+              {/* Slide Image Preview */}
               <div className="mockup-image-container">
                 <img
-                  src="/images/skillsphere/landing-page.png"
-                  alt="SkillSphere Landing Page"
+                  key={currentSlide.id}
+                  src={currentSlide.image}
+                  alt={currentSlide.title}
                   className="mockup-image"
                   loading="lazy"
                 />
