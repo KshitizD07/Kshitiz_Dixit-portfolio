@@ -68,7 +68,7 @@ const SHOWCASE_SLIDES = [
     title: 'SkillSphere: Skill Verification & Squad Platform',
     url: 'https://skill-sphere-v1.vercel.app',
     status: 'Live',
-    image: '/screenshots/skillsphere.png',
+    image: '/images/skillsphere/landing-page.png',
     caption: 'GitHub-backed skill verification, roadmaps, and squad discovery.',
   },
   {
