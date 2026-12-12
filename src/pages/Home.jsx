@@ -12,9 +12,7 @@ function Home() {
   return (
     <div className="home" id="main-content">
       <Navigation />
-      <section id="hero">
-        <Hero />
-      </section>
+      <Hero />
       <section id="about">
         <About />
       </section>
