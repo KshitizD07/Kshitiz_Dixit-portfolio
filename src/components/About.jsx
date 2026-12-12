@@ -15,27 +15,29 @@ function About() {
           <ScrubReveal index={0}>
             <div className="about-intro">
               <p className="about-text highlight">
-                I like building systems that hold up under real constraints.
+                I&apos;m Kshitiz, a B.Tech CSE student (Class of 2027) at BBD University, Lucknow.
               </p>
-              <i>I spend most of my time shipping full-stack products, developer tools, and practical systems that solve real problems.</i>
+              <i>
+                I build things I personally wanted resolved, whether that&apos;s adaptive traffic control using Reinforcement Learning, connecting students to recruiters through real GitHub repos instead of self-endorsed resumes, or distributed dev tools like Nucleus.
+              </i>
             </div>
           </ScrubReveal>
 
           <div className="about-interests">
             <ScrubReveal index={1} direction="left">
               <div className="interest-item">
-                <h3 className="interest-title">Systems & Architecture</h3>
+                <h3 className="interest-title">What I&apos;ve Built &amp; Led</h3>
                 <p className="interest-description">
-                  From 10-minute concurrency-safe bed locks in Opendoor to Dockerized GitHub telemetry pipelines in SkillSphere, I care about how things behave when real users hit them.
+                  Across my studies I&apos;ve shipped across full-stack, RL, and systems: Opendoor, SkillSphere, Pinaka, and Nucleus. I also led our team to 1st place at the college level in SIH 2025, and built the Pandora 3D mode here as an artistic nod to my gaming hobby.
                 </p>
               </div>
             </ScrubReveal>
 
             <ScrubReveal index={2} direction="right">
               <div className="interest-item">
-                <h3 className="interest-title">Product & Tooling</h3>
+                <h3 className="interest-title">Tactora &amp; Pinaka</h3>
                 <p className="interest-description">
-                  Whether it is an editorial project ledger like Pinaka or an adaptive traffic prototype like IntelliLight, I like turning messy workflows into clean, reliable software.
+                  Longer term, I&apos;m building a business around Tactora with Pinaka at the center, acting as a parent ecosystem for my own projects and other developers&apos; work.
                 </p>
               </div>
             </ScrubReveal>
@@ -44,7 +46,7 @@ function About() {
           <ScrubReveal index={3}>
             <div className="about-approach">
               <p className="about-text">
-                Every project starts with a concrete problem, gets tested in the open, and is shipped with clean architecture.
+                Start with a real frustration, test it against actual constraints, and keep shipping.
               </p>
             </div>
           </ScrubReveal>

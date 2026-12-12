@@ -1,14 +1,10 @@
 import './Contact.css';
 
 function Contact() {
-  
   const contactInfo = {
     email: "kshitizd777@gmail.com",
     github: "https://github.com/KshitizD07",
     linkedin: "https://www.linkedin.com/in/kshitiz-dixit",
-    // Optional additional links:
-    // twitter: "https://twitter.com/yourusername",
-    // website: "https://yourwebsite.com",
   };
   
   return (
@@ -20,7 +16,7 @@ function Contact() {
           <h2 className="section-title">Get in Touch</h2>
           <div className="section-divider"></div>
           <p className="section-subtitle">
-            Let's connect and explore ideas together
+            Open to full-stack/backend internships, hard engineering problems, and collaborations around Tactora &amp; Pinaka.
           </p>
         </div>
         
@@ -34,7 +30,7 @@ function Contact() {
               href={`mailto:${contactInfo.email}`}
               className="contact-link email-link"
             >
-              <span className="link-icon">✉</span>
+              <span className="link-icon" aria-hidden="true">✉</span>
               <span className="link-text">{contactInfo.email}</span>
             </a>
           </div>
@@ -81,8 +77,7 @@ function Contact() {
           {/* Optional message */}
           <div className="contact-message">
             <p className="message-text">
-              Open to collaborations, discussions about systems thinking, 
-              AI research, or any interesting technical challenges.
+              Open to full-time roles, internships, freelance builds, and business collaborations. If you have a product to ship or a hard problem to solve, let&apos;s talk.
             </p>
           </div>
           
