@@ -14,7 +14,7 @@ function ContactBase({ isActive }: SectionProps) {
         </span>
         <p style={{ textAlign: 'center', maxWidth: '600px', marginBottom: '1.5rem' }}>
           Whether you seek to architect cloud infrastructure, deploy containerized platforms, 
-          or discuss systems engineering and creative computation — leave a rune across the ether.
+          or discuss systems engineering and creative computation - leave a rune across the ether.
         </p>
 
         <div style={{ marginTop: '1rem', display: 'flex', gap: '2rem', justifyContent: 'center', flexWrap: 'wrap' }}>

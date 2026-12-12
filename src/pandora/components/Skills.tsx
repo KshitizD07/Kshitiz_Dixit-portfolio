@@ -8,22 +8,22 @@ function SkillsBase({ isActive }: SectionProps) {
   const skillCategories = [
     {
       id: 1,
-      category: "The Forge — Cloud & DevOps",
+      category: "The Forge - Cloud & DevOps",
       skills: ["Docker", "K8s", "AWS", "OCI", "CI/CD Pipeline", "Git / GitHub", "Linux", "Bash"]
     },
     {
       id: 2,
-      category: "The Conduit — Backend & Systems",
+      category: "The Conduit - Backend & Systems",
       skills: ["Node.js", "Express.js", "PostgreSQL", "Redis", "Prisma ORM", "RESTful APIs", "Socket.IO"]
     },
     {
       id: 3,
-      category: "The Runes — Languages",
+      category: "The Runes - Languages",
       skills: ["JavaScript", "Python", "C++", "SQL"]
     },
     {
       id: 4,
-      category: "The Tomes — Foundations & Architecture",
+      category: "The Tomes - Foundations & Architecture",
       skills: ["Data Structures & Algorithms", "Operating Systems", "Networking & Security", "DBMS", "System Design Basics"]
     }
   ];

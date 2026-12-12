@@ -24,7 +24,7 @@ function IdeasBase({ isActive }: SectionProps) {
           <p style={{ textAlign: 'center' }}>
             Beyond commercial pipelines, much of this engineer's design intuition draws inspiration from 
             the uncompromising worlds of <strong>FromSoftware</strong> and interactive game systems. 
-            Titles like <em>Elden Ring</em> teach that great systems do not patronize with illusions of simplicity — 
+            Titles like <em>Elden Ring</em> teach that great systems do not patronize with illusions of simplicity - 
             they establish strict, deterministic rules, trust the observer's curiosity, and reward mastery of constraints.
           </p>
         </div>
@@ -41,7 +41,7 @@ function IdeasBase({ isActive }: SectionProps) {
         </div>
 
         <p style={{ marginTop: '1rem', borderTop: '1px solid rgba(212, 163, 115, 0.2)', paddingTop: '1rem', textAlign: 'center', color: 'var(--color-accent)' }}>
-          The Pandora Artifact itself stands as a living testament — merging technical infrastructure with environmental world-building.
+          The Pandora Artifact itself stands as a living testament - merging technical infrastructure with environmental world-building.
         </p>
       </div>
     </section>

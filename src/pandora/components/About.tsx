@@ -21,7 +21,7 @@ function AboutBase({ isActive }: SectionProps) {
           </h3>
           <p style={{ textAlign: 'center' }}>
             Dedicated to cloud resilience, containerized isolation, and automated pipelines. 
-            He constructs production environments using Docker, Linux, and AWS — hardening instances 
+            He constructs production environments using Docker, Linux, and AWS - hardening instances 
             against memory exhaustion and ensuring zero-downtime continuous delivery.
           </p>
         </div>
@@ -32,13 +32,13 @@ function AboutBase({ isActive }: SectionProps) {
           </h3>
           <p style={{ textAlign: 'center' }}>
             Bridging distributed backend services with verified data telemetry. 
-            Every system — from real-time WebSocket conduits to AI-driven skill diagnostics — 
+            Every system - from real-time WebSocket conduits to AI-driven skill diagnostics - 
             is engineered through deterministic boundaries and structured feedback loops.
           </p>
         </div>
 
         <p style={{ marginTop: '1rem', borderTop: '1px solid rgba(212, 163, 115, 0.2)', paddingTop: '1rem', textAlign: 'center', color: 'var(--color-accent)' }}>
-          To build is ordinary. To architect systems that withstand adversity and scale gracefully — that is the true craft.
+          To build is ordinary. To architect systems that withstand adversity and scale gracefully - that is the true craft.
         </p>
       </div>
     </section>
