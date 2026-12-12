@@ -1,4 +1,4 @@
-import { useEffect, useState, lazy, Suspense } from 'react';
+import { useEffect, useState, useRef, lazy, Suspense } from 'react';
 import { MotionConfig } from 'framer-motion';
 import Lenis from 'lenis';
 import './App.css';
@@ -12,13 +12,36 @@ const PandoraScene = lazy(() =>
 // A simple styled dropdown component for switching worlds
 function WorldSwitcher({ currentWorld, setWorld }) {
   const [isOpen, setIsOpen] = useState(false);
+  const containerRef = useRef(null);
+
+  useEffect(() => {
+    if (!isOpen) return undefined;
+    const onKeyDown = (e) => {
+      if (e.key === 'Escape') setIsOpen(false);
+    };
+    const onPointerDown = (e) => {
+      if (containerRef.current && !containerRef.current.contains(e.target)) {
+        setIsOpen(false);
+      }
+    };
+    document.addEventListener('keydown', onKeyDown);
+    document.addEventListener('pointerdown', onPointerDown);
+    return () => {
+      document.removeEventListener('keydown', onKeyDown);
+      document.removeEventListener('pointerdown', onPointerDown);
+    };
+  }, [isOpen]);
 
   // We place this outside both theme wrappers so it doesn't get affected by specific container positioning
   return (
-    <div className="world-switcher-container">
-      <div 
+    <div className="world-switcher-container" ref={containerRef}>
+      <button
+        type="button"
         className="world-switcher-btn"
         onClick={() => setIsOpen(!isOpen)}
+        aria-expanded={isOpen}
+        aria-haspopup="listbox"
+        aria-label="Switch portfolio world"
         style={{
           fontFamily: currentWorld === 'pandora' ? "'IM Fell English SC', serif" : "'Space Mono', monospace",
           fontSize: '1.2rem',
@@ -38,11 +61,14 @@ function WorldSwitcher({ currentWorld, setWorld }) {
         <span style={{ fontSize: '0.9rem', opacity: 0.8, textTransform: 'uppercase', letterSpacing: '0.1em' }}>
           {currentWorld === 'pandora' ? 'Change Realm' : 'Switch World'}
         </span>
-        <span style={{ fontSize: '0.7rem', opacity: 0.7 }}>▼</span>
-      </div>
+        <span style={{ fontSize: '0.7rem', opacity: 0.7 }} aria-hidden="true">▼</span>
+      </button>
 
       {isOpen && (
-        <div style={{
+        <div
+          role="listbox"
+          aria-label="Available worlds"
+          style={{
           position: 'absolute',
           top: '100%',
           left: 0,
@@ -56,7 +82,10 @@ function WorldSwitcher({ currentWorld, setWorld }) {
           minWidth: '200px',
           backdropFilter: 'blur(10px)'
         }}>
-          <button 
+          <button
+            type="button"
+            role="option"
+            aria-selected={currentWorld === 'cosmic'}
             onClick={() => { setWorld('cosmic'); setIsOpen(false); }}
             style={{
               padding: '1rem',
@@ -71,7 +100,10 @@ function WorldSwitcher({ currentWorld, setWorld }) {
           >
             The Cosmic Expanse
           </button>
-          <button 
+          <button
+            type="button"
+            role="option"
+            aria-selected={currentWorld === 'pandora'}
             onClick={() => { setWorld('pandora'); setIsOpen(false); }}
             style={{
               padding: '1rem',
